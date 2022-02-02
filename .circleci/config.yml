@@ -20,7 +20,7 @@ jobs:
           command: ant -noinput -buildfile build.xml
       - run:
           name: Test with Ant
-          command: ant -DON_CI=true -f test.xml
+          command: ant -f test.xml
           
 workflows:
   ci-workflow:
