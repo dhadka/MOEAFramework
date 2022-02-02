@@ -6,8 +6,15 @@ jobs:
   ci:
     machine:
       image: ubuntu-2004:202010-01
+    resource_class: large
     steps:
       - checkout
+      - run:
+          name: CPU info
+          command: lscpu
+      - run:
+          name: Java version
+          command: java -version
       - run:
           name: Build with Ant
           command: ant -noinput -buildfile build.xml
