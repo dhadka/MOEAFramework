@@ -18,10 +18,12 @@ jobs:
       uses: actions/setup-java@v1
       with:
         java-version: ${{ matrix.java }}
+    - name: CPU Info
+      run: lscpu
     - name: Build with Ant - Java ${{ matrix.java }}
       run: ant -noinput -buildfile build.xml
     - name: Test with Ant - Java ${{ matrix.java }}
-      run: ant -DON_CI=true -f test.xml
+      run: ant -f test.xml
     - name: Upload test results
       uses: actions/upload-artifact@v1
       if: always()
